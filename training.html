@@ -1,0 +1,226 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="training-icon.png"><link rel="icon" href="training-icon.png"><link rel="manifest" href="training.webmanifest">
+<title>Training</title>
+<style>
+*{box-sizing:border-box}body{margin:0}
+:root{--bg:#f4f5f8;--card:#fff;--fg:#1b1f2a;--muted:#646b7a;--line:#dde0e7;--accent:#3355cc;--accent-fg:#fff;--warn:#b4541a;--warn-bg:#fbeee5;--ok:#2f7d4f;--done:#9aa0ad;
+--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--card:#1a1e28;--fg:#e6e8ee;--muted:#9aa1b0;--line:#2b303d;--accent:#7f9bff;--accent-fg:#0e1220;--warn:#f0a36d;--warn-bg:#33241a;--ok:#5cc184;--done:#5d6372;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11141b;--card:#1a1e28;--fg:#e6e8ee;--muted:#9aa1b0;--line:#2b303d;--accent:#7f9bff;--accent-fg:#0e1220;--warn:#f0a36d;--warn-bg:#33241a;--ok:#5cc184;--done:#5d6372;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.05rem;margin:0}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:6px;z-index:2}
+.days button{padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:.85rem}
+.days button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+.days button.today:not(.on){border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.card.done{opacity:.6}
+.head{display:flex;gap:10px;align-items:flex-start}
+.head .t{flex:1}.name{font-weight:700;font-size:1.05rem}
+.how{color:var(--muted);font-size:.9rem}
+.target{font-size:.95rem}.target b{color:var(--accent)}
+.tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn);font-weight:600}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:8px;align-items:center}
+.set span{color:var(--muted);font-size:.85rem}
+input[type=number],input[type=text],textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+textarea{min-height:44px;resize:vertical}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--accent);margin:0;flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:.9rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.btn.main{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+.btn.warn{color:var(--warn);border-color:var(--warn)}
+.hint{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.okmsg{color:var(--ok);font-size:.9rem;min-height:1.2em}
+.mob li{margin:6px 0}.mob{padding-left:0;list-style:none;margin:0}
+.mob label{display:flex;gap:10px;align-items:center}
+details summary{cursor:pointer;font-weight:700}
+.lbl{font-size:.85rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+/* ---------- Daten ---------- */
+// db: welche Hantel. S = schwere, L = leichte, 0 = ohne Gewicht, G = Studio (kg selbst)
+// r: Wiederholungsbereich, u: Einheit ('Wdh' oder 'Sek' oder 'Kontakte')
+const MOB=[
+ ['Katze-Kuh','10× langsam'],['Weltbeste Dehnung','5× pro Seite'],['90/90 Hüfte','60 Sek'],
+ ['Tiefe Hocke halten','60 Sek, Fersen unten'],['Brustwirbel-Drehung im Vierfüßler','8× pro Seite'],
+ ['Couch-Dehnung (Hüftbeuger)','45 Sek pro Seite'],['Beinrückseite dehnen','45 Sek pro Seite']];
+const EX={
+ // Kraft A
+ knie:{chain:[['Goblet-Kniebeuge','Hantel vor der Brust, tief runter, Knie nach außen.','S'],['Goblet-Kniebeuge langsam','3 Sek runter, 1 Sek Pause unten.','S'],['Bulgarische Split-Kniebeuge','Hinterer Fuß auf Stuhl, Hantel vor der Brust. Pro Bein.','S'],['Bulgarische Split-Kniebeuge langsam','3 Sek runter. Pro Bein.','S']],
+  alt:['Hüftheben mit Hantel','Schont die Knie. Rücken am Boden, Hantel auf der Hüfte, oben 1 Sek halten.','S'],r:[8,20],u:'Wdh',sets:3},
+ rdl:{chain:[['Rumänisches Kreuzheben','Hantel mit beiden Händen, Rücken gerade, Hüfte nach hinten.','S'],['Rumänisches Kreuzheben langsam','3 Sek runter.','S'],['Einbeiniges Kreuzheben','Auf einem Bein, Hantel in der Gegenhand. Pro Bein.','S'],['Einbeiniges Kreuzheben langsam','3 Sek runter. Pro Bein.','S']],
+  alt:['Hüftheben ohne Gewicht','Schont den unteren Rücken.','0'],r:[8,20],u:'Wdh',sets:3},
+ push:{chain:[['Liegestütz erhöht','Hände auf Bett oder Tisch, Körper gerade.','0'],['Liegestütz','Brust bis kurz über den Boden.','0'],['Liegestütz langsam','3 Sek runter.','0'],['Liegestütz Füße erhöht','Füße auf Stuhl.','0']],
+  alt:['Bodendrücken einarmig','Liegend, Hantel nach oben drücken. Schont die Schulter. Pro Arm.','S'],r:[8,25],u:'Wdh',sets:3},
+ row:{chain:[['Einarmiges Rudern','Mit einer Hand auf Stuhl abstützen, Hantel zur Hüfte ziehen. Pro Arm.','S'],['Einarmiges Rudern mit Halten','Oben 2 Sek halten. Pro Arm.','S'],['Einarmiges Rudern langsam','3 Sek runter, oben 2 Sek halten. Pro Arm.','S']],
+  alt:['Vorgebeugtes Seitheben','Leichte Hantel, kleine Bewegung. Schont Rücken und Arm.','L'],r:[8,20],u:'Wdh',sets:3},
+ ohp:{chain:[['Schulterdrücken sitzend','Einarmig, Rücken an Lehne. Pro Arm.','L'],['Schulterdrücken stehend','Einarmig, Bauch fest. Pro Arm.','L'],['Schulterdrücken stehend langsam','3 Sek runter. Pro Arm.','L']],
+  alt:['Seitheben','Leichte Hantel, nur bis Schulterhöhe.','L'],r:[10,30],u:'Wdh',sets:2},
+ plank:{chain:[['Unterarmstütz','Körper gerade, Po fest.','0'],['Unterarmstütz mit Bein heben','Abwechselnd ein Bein 2 Sek anheben.','0'],['Seitstütz','Pro Seite.','0']],
+  alt:['Dead Bug','Rücken flach am Boden, Arm und Gegenbein langsam strecken.','0'],r:[20,60],u:'Sek',sets:2},
+ // Kraft B
+ lunge:{chain:[['Ausfallschritt rückwärts','Hantel vor der Brust, Schritt nach hinten. Pro Bein.','S'],['Ausfallschritt rückwärts langsam','3 Sek runter. Pro Bein.','S'],['Bulgarische Split-Kniebeuge','Hinterer Fuß auf Stuhl. Pro Bein.','S']],
+  alt:['Wandsitzen','Rücken an der Wand, Knie nur 90 Grad oder weniger.','0'],r:[8,20],u:'Wdh',sets:3},
+ bridge:{chain:[['Hüftheben mit Hantel','Hantel auf der Hüfte, oben 1 Sek halten.','S'],['Hüftheben einbeinig','Ein Bein gestreckt. Pro Bein.','0'],['Hüftheben einbeinig mit Hantel','Pro Bein.','S']],
+  alt:['Hüftheben ohne Gewicht','Kleiner Bewegungsumfang.','0'],r:[10,25],u:'Wdh',sets:3},
+ floor:{chain:[['Bodendrücken einarmig','Liegend, Ellbogen berührt kurz den Boden. Pro Arm.','S'],['Bodendrücken einarmig langsam','3 Sek runter. Pro Arm.','S'],['Liegestütz eng','Hände schulterbreit, Ellbogen nah am Körper.','0']],
+  alt:['Liegestütz erhöht','Hände auf Bett oder Tisch.','0'],r:[8,20],u:'Wdh',sets:3},
+ pull:{chain:[['Überzüge liegend','Hantel mit beiden Händen über den Kopf nach hinten und zurück.','S'],['Überzüge liegend langsam','3 Sek nach hinten.','S']],
+  alt:['Einarmiges Rudern leicht','Leichte Hantel. Pro Arm.','L'],r:[10,20],u:'Wdh',sets:3},
+ calf:{chain:[['Wadenheben','Beidbeinig an einer Stufe, ganz runter und hoch.','0'],['Wadenheben einbeinig','An einer Stufe. Pro Bein.','0'],['Wadenheben einbeinig mit Hantel','Pro Bein.','S']],
+  alt:['Wadenheben am Boden','Beidbeinig, ohne Stufe.','0'],r:[12,25],u:'Wdh',sets:2},
+ arms:{chain:[['Bizeps-Curl + Trizeps über Kopf','Erst Curl, dann ohne Pause Trizeps. Leichte Hantel. Zählt pro Übung.','L'],['Curl + Trizeps langsam','3 Sek runter.','L']],
+  alt:['Hammer-Curl','Daumen oben, schont Ellbogen.','L'],r:[10,30],u:'Wdh',sets:2},
+ // Athletik (drinnen, leise)
+ pogo:{chain:[['Pogo-Hüpfer','Leise auf dem Vorfuß hüpfen, Knie fast gestreckt.','0'],['Pogo-Hüpfer schneller','So kurz wie möglich am Boden.','0']],
+  alt:['Wadenheben schnell','Ohne Sprung, schnell hoch, langsam runter.','0'],r:[15,30],u:'Kontakte',sets:3,ath:1},
+ sqj:{chain:[['Strecksprung','Aus halber Hocke hoch springen, weich und leise landen.','0'],['Strecksprung mit Halten','Unten 2 Sek halten, dann explosiv.','0'],['Strecksprung mit Hantel','Leichte Hantel vor der Brust.','L']],
+  alt:['Schnelle Kniebeuge ohne Sprung','Langsam runter, so schnell wie möglich hoch.','0'],r:[4,6],u:'Wdh',sets:4,ath:1},
+ skate:{chain:[['Skater-Sprünge','Seitlich von Bein zu Bein, 1 Sek landen und halten. Pro Seite.','0'],['Skater-Sprünge weiter','Weiter springen, weich landen. Pro Seite.','0']],
+  alt:['Seitlicher Ausfallschritt','Ohne Sprung. Pro Seite.','0'],r:[5,8],u:'Wdh',sets:3,ath:1},
+ hop:{chain:[['Einbeinig hüpfen am Ort','Klein und leise. Pro Bein.','0'],['Einbeinig hüpfen vor und zurück','Über eine Linie. Pro Bein.','0']],
+  alt:['Einbeinstand mit Wadenheben','Ohne Sprung. Pro Bein.','0'],r:[8,15],u:'Wdh',sets:3,ath:1},
+ feet:{chain:[['Schnelle Füße','Auf der Stelle so schnell wie möglich trippeln.','0'],['Skippings am Ort','Knie hoch, schnell.','0']],
+  alt:['Schnelle Armbewegung im Stand','Wie beim Sprinten, ohne Beine.','0'],r:[8,12],u:'Sek',sets:6,ath:1},
+ iso:{chain:[['Split-Kniebeuge halten','Unten halten. Pro Bein.','0'],['Split-Kniebeuge halten mit Hantel','Pro Bein.','S']],
+  alt:['Wandsitzen','Knie nur 90 Grad oder weniger.','0'],r:[20,45],u:'Sek',sets:2},
+ tib:{chain:[['Schienbein-Heben','Rücken an der Wand, Füße vorne, Zehen hochziehen.','0']],
+  alt:['Fußkreisen','Langsam, pro Fuß.','0'],r:[15,25],u:'Wdh',sets:2},
+ // Studio (Fr), Gewicht in kg
+ legpress:{chain:[['Beinpresse','Tief, aber unterer Rücken bleibt am Polster.','G']],alt:['Beinstrecker leicht','Schont den Rücken.','G'],r:[8,12],u:'Wdh',sets:3,gym:5},
+ grdl:{chain:[['Rumänisches Kreuzheben Langhantel','Rücken gerade, Hüfte nach hinten.','G']],alt:['Beinbeuger Maschine','Schont den Rücken.','G'],r:[8,12],u:'Wdh',sets:3,gym:5},
+ bench:{chain:[['Kurzhantel-Bankdrücken','Schulterblätter zusammen.','G']],alt:['Brustpresse Maschine','Schont die Schulter.','G'],r:[8,12],u:'Wdh',sets:3,gym:2.5},
+ lat:{chain:[['Latzug','Zur oberen Brust ziehen.','G']],alt:['Latzug eng, Handflächen zu dir','Schont die Schulter.','G'],r:[8,12],u:'Wdh',sets:3,gym:2.5},
+ cable:{chain:[['Rudern am Kabel sitzend','Brust raus, zum Bauch ziehen.','G']],alt:['Rudern an der Maschine mit Brustpolster','Schont den Rücken.','G'],r:[8,12],u:'Wdh',sets:3,gym:2.5},
+ lateral:{chain:[['Seitheben Kurzhantel','Bis Schulterhöhe.','G']],alt:['Seitheben am Kabel leicht','Gleichmäßiger Zug.','G'],r:[12,20],u:'Wdh',sets:2,gym:1},
+ curlg:{chain:[['Beinbeuger Maschine','Langsam zurück.','G']],alt:['Hüftheben am Boden','Ohne Gewicht.','G'],r:[10,15],u:'Wdh',sets:2,gym:2.5}
+};
+const DAYS={
+ 1:{t:'Kraft A',sub:'Zuhause, 15:00 · ca. 50 Min',warm:true,ex:['knie','rdl','push','row','ohp','plank']},
+ 2:{t:'Athletik',sub:'Zuhause, 15:00 · ca. 50 Min · leise',warm:true,ex:['pogo','sqj','skate','hop','feet','iso','tib'],mobLong:true},
+ 3:{t:'Kraft B',sub:'Zuhause, 18:30 · ca. 50 Min',warm:true,ex:['lunge','bridge','floor','pull','calf','arms']},
+ 4:{t:'Athletik',sub:'Zuhause, 16:15 · ca. 50 Min · leise',warm:true,ex:['pogo','sqj','skate','hop','feet','iso','tib'],mobLong:true},
+ 5:{t:'Kraft Studio',sub:'Studio, ca. 16:00 · ca. 60 Min',warm:true,ex:['legpress','grdl','bench','lat','cable','lateral','curlg']},
+ 6:{t:'Beweglichkeit',sub:'Nur 10 Min, wann du willst',ex:[]},
+ 0:{t:'Beweglichkeit',sub:'Nur 10 Min, wann du willst',ex:[]}};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+
+/* ---------- Speicher ---------- */
+const KEY='training-v1';
+let S={kgL:'',kgS:'',lvl:{},alt:{},log:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify(S));flash(msg||'Auf diesem Handy gespeichert')}catch(e){flash('Speichern ging nicht (privater Modus?)')}}
+function flash(m){const el=document.getElementById('msg');if(el){el.textContent=m;clearTimeout(flash.t);flash.t=setTimeout(()=>el.textContent='',2500)}}
+
+/* ---------- Hilfen ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();let sel=today.getDay(),openH=false;
+function dateFor(wd){const d=new Date(today);let diff=wd-today.getDay();if(today.getDay()===0&&wd!==0)diff-=7;if(wd===0&&today.getDay()!==0)diff+=7;d.setDate(d.getDate()+diff);return d}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cur(id){const e=EX[id];if(S.alt[id])return{v:e.alt,isAlt:true,lvl:S.lvl[id]||0};const l=Math.min(S.lvl[id]||0,e.chain.length-1);return{v:e.chain[l],isAlt:false,lvl:l}}
+function lastFor(id,beforeKey){const ks=Object.keys(S.log).filter(k=>k<beforeKey&&S.log[k].ex&&S.log[k].ex[id]).sort();for(let i=ks.length-1;i>=0;i--){const x=S.log[ks[i]].ex[id];if(x.sets&&x.sets.some(s=>s.r))return Object.assign({date:ks[i]},x)}return null}
+function dbLabel(c){if(c==='S')return S.kgS?`schwere Hantel (${S.kgS} kg)`:'schwere Hantel';if(c==='L')return S.kgL?`leichte Hantel (${S.kgL} kg)`:'leichte Hantel';if(c==='G')return'Gewicht selbst wählen';return'ohne Gewicht'}
+function plan(id,key,sore){
+ const e=EX[id],c=cur(id),last=lastFor(id,key);const [lo,hi]=e.r;let sets=e.sets,txt,up=false,kg='';
+ if(sore)sets=Math.max(1,sets-1);
+ const same=last&&last.name===c.v[0];
+ if(e.gym){
+  if(same){const reps=last.sets.map(s=>+s.r||0),k=+last.sets[0].kg||0;
+   if(reps.length>=e.sets&&reps.every(r=>r>=hi)&&!sore){kg=k+e.gym;txt=`Letztes Mal überall ${hi} geschafft: <b>${kg} kg</b>, Ziel ${lo}–${hi} ${e.u}`}
+   else{kg=k;txt=`<b>${k||'?'} kg</b>, Ziel: mehr Wdh als letztes Mal (${reps.join(' / ')}), bis ${hi}`}}
+  else txt=`Erstes Mal: Gewicht wählen, mit dem ${hi} saubere ${e.u} gehen und noch 2–3 übrig wären`;
+ } else if(e.ath){
+  txt=`${sets} × ${lo}–${hi} ${e.u}. Jede Wdh mit voller Kraft und schnell, dazwischen 60–90 Sek Pause. Nicht bis zur Erschöpfung.`;
+  if(same&&last.sets.length>=e.sets&&last.sets.every(s=>(+s.r||0)>=hi)&&c.lvl<e.chain.length-1&&!c.isAlt)up=true;
+ } else {
+  if(same){const reps=last.sets.map(s=>+s.r||0),mn=Math.min(...reps);
+   if(reps.length>=e.sets&&reps.every(r=>r>=hi)&&c.lvl<e.chain.length-1&&!c.isAlt){up=true;txt=`Letztes Mal überall ${hi} geschafft. Zeit für die nächste Stufe (Knopf unten). Sonst: ${hi}+ ${e.u}`}
+   else txt=`Ziel: <b>${Math.min(hi,Math.max(lo,mn+1))}+ ${e.u}</b> pro Satz (letztes Mal ${reps.join(' / ')})`}
+  else txt=`Start: ${lo}–${Math.min(hi,lo+4)} ${e.u}, so dass noch 2–3 Wdh übrig wären`;
+  txt+=`. Jeder Satz bis 1–2 Wdh vor „geht nicht mehr“.`;
+ }
+ if(sore)txt+=' <b>Heute leicht:</b> 1 Satz weniger, 3–4 Wdh im Tank lassen.';
+ return{sets,txt,up,kg};
+}
+
+/* ---------- Anzeige ---------- */
+function render(){
+ const d=dateFor(sel),key=iso(d),D=DAYS[sel];const L=S.log[key]||(S.log[key]={ex:{},mob:{}});L.ex=L.ex||{};L.mob=L.mob||{};
+ const isToday=sel===today.getDay();
+ let h=`<div><h1>${esc(D.t)}</h1><p class="sub">${WD[sel]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}. · ${esc(D.sub)}</p></div>`;
+ h+=`<nav class="days">${[1,2,3,4,5,6,0].map(w=>`<button data-day="${w}" class="${w===sel?'on':''} ${w===today.getDay()?'today':''}">${WD[w]}</button>`).join('')}</nav>`;
+ if(!S.kgL||!S.kgS)h+=`<div class="hint">Trag unten unter „Meine Hanteln“ einmal deine zwei Hantelgewichte ein. Dann zeigt jede Übung, welche Hantel du nimmst.</div>`;
+ if(D.ex.length){
+  h+=`<label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sore" ${L.sore?'checked':''}><span><b>Starker Muskelkater oder müde</b><br><span class="how">Macht heute alles leichter. Steht im Bericht.</span></span></label>`;
+  if(D.warm)h+=`<div class="card"><h2>Aufwärmen (5 Min)</h2><div class="how">2 Min Hampelmann leise oder auf der Stelle gehen, dann 3 Übungen aus der Beweglichkeit unten. Vor jeder Übung 1 lockerer Satz mit wenig Wdh.</div></div>`;
+  D.ex.forEach((id,i)=>{const e=EX[id],c=cur(id),p=plan(id,key,L.sore),x=L.ex[id]||{};const n=Math.max(p.sets,(x.sets||[]).length);
+   h+=`<div class="card ${x.done?'done':''}" data-ex="${id}"><div class="head"><input type="checkbox" class="exdone" ${x.done?'checked':''} aria-label="erledigt"><div class="t"><div class="name">${i+1}. ${esc(c.v[0])}</div><div class="how">${esc(c.v[1])}</div><div class="how">${dbLabel(c.v[2])}${!e.gym&&!c.isAlt?` · Stufe ${c.lvl+1} von ${e.chain.length}`:''}</div></div></div>`;
+   if(c.isAlt)h+=`<div><span class="tag">Ersatzübung wegen Schmerz</span></div>`;
+   h+=`<div class="target">${p.sets} Sätze. ${p.txt}</div><div class="sets">`;
+   for(let s=0;s<n;s++){const v=(x.sets||[])[s]||{};const kgv=v.kg!==undefined?v.kg:(c.v[2]==='S'?S.kgS:c.v[2]==='L'?S.kgL:c.v[2]==='G'?p.kg:'');
+    h+=`<div class="set"><span>Satz ${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="kg" data-s="${s}" data-f="kg" value="${esc(kgv??'')}"><input type="number" inputmode="numeric" placeholder="${e.u}" data-s="${s}" data-f="r" value="${esc(v.r??'')}"></div>`}
+   h+=`</div><textarea placeholder="Notiz (z. B. Technik, wie es sich anfühlte)" data-f="note">${esc(x.note||'')}</textarea><div class="row">`;
+   if(p.up)h+=`<button class="btn main" data-act="up">Nächste Stufe</button>`;
+   h+=c.isAlt?`<button class="btn" data-act="noalt">Wieder normale Übung</button>`:`<button class="btn warn" data-act="pain">Schmerz</button>`;
+   if(!e.gym&&!c.isAlt&&c.lvl>0)h+=`<button class="btn" data-act="down">Zu schwer, eine Stufe leichter</button>`;
+   h+=`<button class="btn" data-act="addset">+ Satz</button></div></div>`;});
+ }
+ h+=`<div class="card"><h2>Beweglichkeit (${D.mobLong?'15 Min, 2 Runden':'10 Min'})</h2><ul class="mob">${MOB.map((m,i)=>`<li><label><input type="checkbox" data-mob="${i}" ${L.mob[i]?'checked':''}><span><b>${esc(m[0])}</b> <span class="how">${esc(m[1])}</span></span></label></li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><h2>Bericht für Claude</h2><div class="how">Kopiert die letzten 14 Tage. Schick den Text im Chat, dann passe ich den Plan an.</div><div class="row"><button class="btn main" id="report">Bericht kopieren</button></div><textarea id="reptxt" style="display:none" readonly></textarea></div>`;
+ h+=`<details class="card" id="hdet" ${openH?'open':''}><summary>Meine Hanteln</summary><div class="grid2"><label><span class="lbl">Leichte Hantel (kg)</span><input type="number" inputmode="decimal" step="0.5" id="kgL" value="${esc(S.kgL)}"></label><label><span class="lbl">Schwere Hantel (kg)</span><input type="number" inputmode="decimal" step="0.5" id="kgS" value="${esc(S.kgS)}"></label></div><div class="how">Steigern zuhause: erst mehr Wiederholungen, dann die nächste Stufe der Übung. Im Studio: überall ${'12'} geschafft, dann mehr kg.</div></details>`;
+ h+=`<div class="okmsg" id="msg" aria-live="polite"></div>`;
+ document.getElementById('app').innerHTML=h;
+}
+
+/* ---------- Eingaben ---------- */
+const app=document.getElementById('app');
+app.addEventListener('toggle',ev=>{if(ev.target.id==='hdet')openH=ev.target.open},true);
+function L(){const k=iso(dateFor(sel));return S.log[k]||(S.log[k]={ex:{},mob:{}})}
+function exLog(id){const l=L(),c=cur(id);const x=l.ex[id]||(l.ex[id]={sets:[]});x.name=c.v[0];x.alt=c.isAlt;return x}
+app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.day!==undefined){sel=+b.dataset.day;render();scrollTo(0,0);return}
+ if(b.id==='report'){report();return}
+ const card=b.closest('[data-ex]');if(!card)return;const id=card.dataset.ex,e=EX[id];
+ const a=b.dataset.act;
+ if(a==='pain'){S.alt[id]=true;const x=exLog(id);x.pain=true;x.name=EX[id].alt[0];save('Ersatzübung gewählt. Steht im Bericht.')}
+ if(a==='noalt'){delete S.alt[id];save()}
+ if(a==='up'){S.lvl[id]=Math.min((S.lvl[id]||0)+1,e.chain.length-1);save('Nächste Stufe')}
+ if(a==='down'){S.lvl[id]=Math.max((S.lvl[id]||0)-1,0);const x=exLog(id);x.tooHard=true;save('Eine Stufe leichter. Steht im Bericht.')}
+ if(a==='addset'){const x=exLog(id);while(x.sets.length<plan(id,iso(dateFor(sel)),L().sore).sets)x.sets.push({});x.sets.push({});save()}
+ render();});
+app.addEventListener('change',ev=>{const t=ev.target;
+ if(t.id==='kgL'||t.id==='kgS'){S[t.id]=t.value;save();render();return}
+ if(t.id==='sore'){L().sore=t.checked;save();render();return}
+ if(t.dataset.mob!==undefined){L().mob[t.dataset.mob]=t.checked;save();return}
+ const card=t.closest('[data-ex]');if(!card)return;const id=card.dataset.ex,x=exLog(id);
+ if(t.classList.contains('exdone')){x.done=t.checked;save();render();return}
+ if(t.dataset.f==='note'){x.note=t.value;save();return}
+ const s=+t.dataset.s;card.querySelectorAll('.set').forEach((row,i)=>{x.sets[i]=x.sets[i]||{};row.querySelectorAll('input').forEach(inp=>{x.sets[i][inp.dataset.f]=inp.value})});
+ save();});
+
+/* ---------- Bericht ---------- */
+function report(){
+ const from=new Date(today);from.setDate(from.getDate()-13);const f=iso(from);
+ let out=[`Trainings-Bericht ${iso(today)} · Hanteln: leicht ${S.kgL||'?'} kg, schwer ${S.kgS||'?'} kg`];
+ Object.keys(S.log).filter(k=>k>=f&&k<=iso(today)).sort().forEach(k=>{const l=S.log[k];const lines=[];
+  Object.entries(l.ex||{}).forEach(([id,x])=>{const sets=(x.sets||[]).filter(s=>s.r||s.kg).map(s=>(s.kg?s.kg+'kg×':'')+(s.r||'?')).join(', ');
+   if(!sets&&!x.pain&&!x.tooHard&&!x.note&&!x.done)return;
+   lines.push(`- ${x.name||id}: ${sets||'keine Werte'}${x.pain?' · SCHMERZ':''}${x.tooHard?' · zu schwer':''}${x.done?' · erledigt':''}${x.note?' · Notiz: '+x.note:''}`)});
+  const mob=Object.values(l.mob||{}).filter(Boolean).length;
+  if(lines.length||mob||l.sore){const d=new Date(k+'T12:00');out.push(`${WD[d.getDay()]} ${k}${l.sore?' · starker Muskelkater':''}${mob?' · Beweglichkeit '+mob+'/'+MOB.length:''}`);out.push(...lines)}});
+ const lv=Object.keys(EX).filter(id=>S.lvl[id]||S.alt[id]).map(id=>`${id}: Stufe ${(S.lvl[id]||0)+1}${S.alt[id]?' (Ersatz)':''}`);
+ if(lv.length)out.push('Stufen: '+lv.join(', '));
+ const txt=out.join('\n');const ta=document.getElementById('reptxt');ta.value=txt;
+ const fallback=()=>{ta.style.display='block';ta.focus();ta.select();flash('Text markiert: jetzt „Kopieren“ tippen')};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>flash('Bericht kopiert'),fallback);else fallback();
+}
+render();
+</script></body></html>
