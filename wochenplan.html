@@ -308,7 +308,7 @@ function render(){
  <div class="tl">${t.mahl.map((m,i)=>meal(m,i,t)).join('')}</div>
  ${t.vor.length?`<div class="prep"><b>Am Abend vorbereiten</b>${t.vor.map(v=>`<span>${esc(v)}</span>`).join('')}</div>`:''}
  <p class="small" style="margin-top:12px">Antippen klappt das Rezept auf. Den Kreis links antippen, wenn du die Mahlzeit gegessen hast.</p>`;
- $('tag').querySelectorAll('.mhead').forEach(b=>b.onclick=()=>{const a=b.parentElement;const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o);const mb=a.querySelector('.mbody');if(mb)mb.hidden=!o});
+ $('tag').querySelectorAll('.mhead').forEach(b=>b.onclick=()=>{const a=b.closest('.meal');const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o);const mb=a.querySelector('.mbody');if(mb)mb.hidden=!o});
  $('tag').querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const m=t.mahl[+b.dataset.i];const k=mkey(t,m);
   if(G[k])delete G[k];else G[k]=new Date().toISOString().slice(0,16);
   const ok=!!G[k];b.closest('.meal').classList.toggle('done',ok);b.setAttribute('aria-pressed',ok);
