@@ -42,6 +42,21 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--accent);margin:0;
 details summary{cursor:pointer;font-weight:700}
 .lbl{font-size:.85rem;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mr{border-color:#1a9e98}.mr h2{color:#13827d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mr h2{color:#4fd1c5}}
+:root[data-theme="dark"] .mr h2{color:#4fd1c5}
+.mrlist{margin:0;padding-left:1.4em;display:grid;gap:6px}.mrlist li.ok{color:var(--done)}
+.btn.mrgo{background:#13827d;border-color:#13827d;color:#fff;font-weight:700;font-size:1rem;padding:12px 16px}
+#tim{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));text-align:center}
+#tim.on{display:flex}
+#tim .ph{font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#tim .ph.go{color:#13827d}
+#tim .big{font-size:5.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#tim .nm{font-size:1.5rem;font-weight:700}
+#tim .ds{max-width:30em;color:var(--muted)}
+#tim .side{font-weight:700;color:var(--warn);min-height:1.4em}
+#tim .bar{width:100%;max-width:30em;height:8px;background:var(--line);border-radius:99px;overflow:hidden}#tim .bar i{display:block;height:100%;background:#13827d;width:0}
+#tim .row{justify-content:center}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 /* ---------- Daten ---------- */
@@ -51,6 +66,21 @@ const MOB=[
  ['Katze-Kuh','10× langsam'],['Weltbeste Dehnung','5× pro Seite'],['90/90 Hüfte','60 Sek'],
  ['Tiefe Hocke halten','60 Sek, Fersen unten'],['Brustwirbel-Drehung im Vierfüßler','8× pro Seite'],
  ['Couch-Dehnung (Hüftbeuger)','45 Sek pro Seite'],['Beinrückseite dehnen','45 Sek pro Seite']];
+// Morgenroutine: [Name, So geht's, Sekunden, Seitenwechsel zur Hälfte]
+const PREP=10;
+const MR=[
+ ['Katze-Kuh','Vierfüßlerstand. Einatmen: Bauch sinken lassen, nach vorne schauen. Ausatmen: Rücken rund machen, Kinn zur Brust. Langsam.',60,0],
+ ['Brustwirbelsäule drehen','Vierfüßlerstand, eine Hand an den Hinterkopf. Ellbogen unter den Körper führen, dann weit zur Decke aufdrehen. Blick folgt dem Ellbogen.',90,1],
+ ['Wand-Engel','Po, Rücken und Hinterkopf an die Wand, Füße eine Fußlänge davor. Arme wie ein Kaktus an die Wand, langsam hoch und runter schieben. Rücken bleibt an der Wand.',120,0],
+ ['Kinn zurückziehen','Hinterkopf an der Wand, Blick gerade. Kinn waagerecht nach hinten schieben (Doppelkinn), 3 Sek halten, lösen. Immer wieder.',60,0],
+ ['Brust dehnen an der Wand','Seitlich zur Wand, Unterarm auf Schulterhöhe an die Wand. Oberkörper langsam von der Wand wegdrehen, bis es in der Brust zieht.',120,1],
+ ['Hüftbeuger dehnen im Halbknien','Ein Knie auf den Teppich, anderer Fuß vorne. Po fest anspannen, Hüfte leicht nach vorne schieben, Oberkörper aufrecht. Zieht vorne an der Hüfte.',120,1],
+ ['Y-T-W in Bauchlage','Bauchlage, Stirn auf dem Boden. Arme abwechselnd als Y, T und W anheben, Daumen zeigen nach oben, oben 2 Sek halten. Schulterblätter zusammen.',120,0],
+ ['Brücke','Rückenlage, Füße aufgestellt. Po hochdrücken, bis Knie, Hüfte und Schultern eine Linie sind. 2 Sek halten, langsam runter.',60,0],
+ ['Ausfallschritt mit Drehung','Großer Schritt nach vorn, hinteres Knie ablegen. Hand innen neben den vorderen Fuß, dann den anderen Arm zur Decke drehen. Langsam wiederholen.',90,1],
+ ['Oberschenkel-Rückseite dehnen','Ein Bein gestreckt auf Bettkante oder Stuhl. Rücken gerade, Oberkörper nach vorne neigen, bis es hinten im Oberschenkel zieht.',120,1],
+ ['Tiefe Hocke halten','Füße etwas weiter als schulterbreit, tief runter, Fersen bleiben unten. Ellbogen schieben die Knie leicht nach außen. Bei Bedarf am Türrahmen festhalten.',60,0],
+ ['Kindhaltung','Knien, Po auf die Fersen, Oberkörper nach vorne, Arme lang nach vorne. Ruhig durch die Nase atmen.',60,0]];
 const EX={
  // Kraft A
  knie:{chain:[['Goblet-Kniebeuge','Hantel vor der Brust, tief runter, Knie nach außen.','S'],['Goblet-Kniebeuge langsam','3 Sek runter, 1 Sek Pause unten.','S'],['Bulgarische Split-Kniebeuge','Hinterer Fuß auf Stuhl, Hantel vor der Brust. Pro Bein.','S'],['Bulgarische Split-Kniebeuge langsam','3 Sek runter. Pro Bein.','S']],
@@ -108,8 +138,8 @@ const DAYS={
  3:{t:'Kraft B',sub:'Zuhause, 18:30 · ca. 50 Min',warm:true,ex:['lunge','bridge','floor','pull','calf','arms']},
  4:{t:'Athletik',sub:'Zuhause, 16:15 · ca. 50 Min · leise',warm:true,ex:['pogo','sqj','skate','hop','feet','iso','tib'],mobLong:true},
  5:{t:'Kraft Studio',sub:'Studio, ca. 16:00 · ca. 60 Min',warm:true,ex:['legpress','grdl','bench','lat','cable','lateral','curlg']},
- 6:{t:'Beweglichkeit',sub:'Nur 10 Min, wann du willst',ex:[]},
- 0:{t:'Beweglichkeit',sub:'Nur 10 Min, wann du willst',ex:[]}};
+ 6:{t:'Frei',sub:'Nur die Morgenroutine',ex:[]},
+ 0:{t:'Frei',sub:'Nur die Morgenroutine',ex:[]}};
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 
 /* ---------- Speicher ---------- */
@@ -157,10 +187,12 @@ function render(){
  const isToday=sel===today.getDay();
  let h=`<div><h1>${esc(D.t)}</h1><p class="sub">${WD[sel]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}. · ${esc(D.sub)}</p></div>`;
  h+=`<nav class="days">${[1,2,3,4,5,6,0].map(w=>`<button data-day="${w}" class="${w===sel?'on':''} ${w===today.getDay()?'today':''}">${WD[w]}</button>`).join('')}</nav>`;
+ const mrN=L.mr||0,mrT={1:'06:40',2:'07:15',3:'06:55',4:'07:15',5:'07:15',6:'ca. 08:15',0:'ca. 08:15'}[sel];
+ h+=`<details class="card mr" ${mrN>=MR.length?'':'open'}><summary><h2 style="display:inline">Morgenroutine · ${mrT} · 20 Min</h2>${mrN>=MR.length?' ✓':mrN?` (${mrN}/${MR.length})`:''}</summary><div class="how">Nach dem Wiegen, vor dem Frühstück. Ohne Hanteln. Vor jeder Übung ${PREP} Sek zum Hinkommen. Bei Schmerz die Übung auslassen.</div><ol class="mrlist">${MR.map((m,i)=>`<li class="${i<mrN?'ok':''}"><b>${esc(m[0])}</b> · ${m[2]>=60?(m[2]/60).toString().replace('.',',')+' Min':m[2]+' Sek'}${m[3]?', Seite wechseln zur Hälfte':''}<div class="how">${esc(m[1])}</div></li>`).join('')}</ol><div class="row"><button class="btn mrgo" id="mrgo">${mrN&&mrN<MR.length?'Weitermachen bei Übung '+(mrN+1):'Start'}</button>${mrN?'<button class="btn" id="mrreset">Von vorn</button>':''}</div></details>`;
  if(!S.kgL||!S.kgS)h+=`<div class="hint">Trag unten unter „Meine Hanteln“ einmal deine zwei Hantelgewichte ein. Dann zeigt jede Übung, welche Hantel du nimmst.</div>`;
  if(D.ex.length){
   h+=`<label class="card" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sore" ${L.sore?'checked':''}><span><b>Starker Muskelkater oder müde</b><br><span class="how">Macht heute alles leichter. Steht im Bericht.</span></span></label>`;
-  if(D.warm)h+=`<div class="card"><h2>Aufwärmen (5 Min)</h2><div class="how">2 Min Hampelmann leise oder auf der Stelle gehen, dann 3 Übungen aus der Beweglichkeit unten. Vor jeder Übung 1 lockerer Satz mit wenig Wdh.</div></div>`;
+  if(D.warm)h+=`<div class="card"><h2>Aufwärmen (5 Min)</h2><div class="how">2 Min Hampelmann leise oder auf der Stelle gehen, dann 3 Übungen aus der Morgenroutine. Vor jeder Übung 1 lockerer Satz mit wenig Wdh.</div></div>`;
   D.ex.forEach((id,i)=>{const e=EX[id],c=cur(id),p=plan(id,key,L.sore),x=L.ex[id]||{};const n=Math.max(p.sets,(x.sets||[]).length);
    h+=`<div class="card ${x.done?'done':''}" data-ex="${id}"><div class="head"><input type="checkbox" class="exdone" ${x.done?'checked':''} aria-label="erledigt"><div class="t"><div class="name">${i+1}. ${esc(c.v[0])}</div><div class="how">${esc(c.v[1])}</div><div class="how">${dbLabel(c.v[2])}${!e.gym&&!c.isAlt?` · Stufe ${c.lvl+1} von ${e.chain.length}`:''}</div></div></div>`;
    if(c.isAlt)h+=`<div><span class="tag">Ersatzübung wegen Schmerz</span></div>`;
@@ -173,7 +205,7 @@ function render(){
    if(!e.gym&&!c.isAlt&&c.lvl>0)h+=`<button class="btn" data-act="down">Zu schwer, eine Stufe leichter</button>`;
    h+=`<button class="btn" data-act="addset">+ Satz</button></div></div>`;});
  }
- h+=`<div class="card"><h2>Beweglichkeit (${D.mobLong?'15 Min, 2 Runden':'10 Min'})</h2><ul class="mob">${MOB.map((m,i)=>`<li><label><input type="checkbox" data-mob="${i}" ${L.mob[i]?'checked':''}><span><b>${esc(m[0])}</b> <span class="how">${esc(m[1])}</span></span></label></li>`).join('')}</ul></div>`;
+ if(D.mobLong)h+=`<div class="card"><h2>Beweglichkeit (15 Min, 2 Runden)</h2><ul class="mob">${MOB.map((m,i)=>`<li><label><input type="checkbox" data-mob="${i}" ${L.mob[i]?'checked':''}><span><b>${esc(m[0])}</b> <span class="how">${esc(m[1])}</span></span></label></li>`).join('')}</ul></div>`;
  h+=`<div class="card"><h2>Bericht für Claude</h2><div class="how">Kopiert die letzten 14 Tage. Schick den Text im Chat, dann passe ich den Plan an.</div><div class="row"><button class="btn main" id="report">Bericht kopieren</button></div><textarea id="reptxt" style="display:none" readonly></textarea></div>`;
  h+=`<details class="card" id="hdet" ${openH?'open':''}><summary>Meine Hanteln</summary><div class="grid2"><label><span class="lbl">Leichte Hantel (kg)</span><input type="number" inputmode="decimal" step="0.5" id="kgL" value="${esc(S.kgL)}"></label><label><span class="lbl">Schwere Hantel (kg)</span><input type="number" inputmode="decimal" step="0.5" id="kgS" value="${esc(S.kgS)}"></label></div><div class="how">Steigern zuhause: erst mehr Wiederholungen, dann die nächste Stufe der Übung. Im Studio: überall ${'12'} geschafft, dann mehr kg.</div></details>`;
  h+=`<div class="okmsg" id="msg" aria-live="polite"></div>`;
@@ -188,6 +220,8 @@ function exLog(id){const l=L(),c=cur(id);const x=l.ex[id]||(l.ex[id]={sets:[]});
 app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.day!==undefined){sel=+b.dataset.day;render();scrollTo(0,0);return}
  if(b.id==='report'){report();return}
+ if(b.id==='mrgo'){mrStart();return}
+ if(b.id==='mrreset'){L().mr=0;save();render();return}
  const card=b.closest('[data-ex]');if(!card)return;const id=card.dataset.ex,e=EX[id];
  const a=b.dataset.act;
  if(a==='pain'){S.alt[id]=true;const x=exLog(id);x.pain=true;x.name=EX[id].alt[0];save('Ersatzübung gewählt. Steht im Bericht.')}
@@ -215,12 +249,36 @@ function report(){
    if(!sets&&!x.pain&&!x.tooHard&&!x.note&&!x.done)return;
    lines.push(`- ${x.name||id}: ${sets||'keine Werte'}${x.pain?' · SCHMERZ':''}${x.tooHard?' · zu schwer':''}${x.done?' · erledigt':''}${x.note?' · Notiz: '+x.note:''}`)});
   const mob=Object.values(l.mob||{}).filter(Boolean).length;
-  if(lines.length||mob||l.sore){const d=new Date(k+'T12:00');out.push(`${WD[d.getDay()]} ${k}${l.sore?' · starker Muskelkater':''}${mob?' · Beweglichkeit '+mob+'/'+MOB.length:''}`);out.push(...lines)}});
+  if(lines.length||mob||l.sore||l.mr){const d=new Date(k+'T12:00');out.push(`${WD[d.getDay()]} ${k}${l.sore?' · starker Muskelkater':''}${l.mr?' · Morgenroutine '+l.mr+'/'+MR.length:''}${mob?' · Beweglichkeit '+mob+'/'+MOB.length:''}`);out.push(...lines)}});
  const lv=Object.keys(EX).filter(id=>S.lvl[id]||S.alt[id]).map(id=>`${id}: Stufe ${(S.lvl[id]||0)+1}${S.alt[id]?' (Ersatz)':''}`);
  if(lv.length)out.push('Stufen: '+lv.join(', '));
  const txt=out.join('\n');const ta=document.getElementById('reptxt');ta.value=txt;
  const fallback=()=>{ta.style.display='block';ta.focus();ta.select();flash('Text markiert: jetzt „Kopieren“ tippen')};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>flash('Bericht kopiert'),fallback);else fallback();
 }
+/* ---------- Morgenroutine-Timer ---------- */
+const tim=document.createElement('div');tim.id='tim';document.body.appendChild(tim);
+let T=null,ac=null,wl=null;
+function beep(f,ms,n){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<(n||1);i++){const o=ac.createOscillator(),g=ac.createGain();const t0=ac.currentTime+i*(ms/1000+.12);o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.4,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+ms/1000);o.start(t0);o.stop(t0+ms/1000+.05)}}catch(e){}}
+async function lock(on){try{if(on&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(T&&document.visibilityState==='visible')lock(true)});
+function mrStart(){const day=sel;const start=Math.min(L().mr||0,MR.length);T={day,key:iso(dateFor(day)),i:start>=MR.length?0:start,ph:'prep',left:PREP,paused:false,half:false};
+ if(T.i===0)L().mr=0;beep(660,120);lock(true);tim.classList.add('on');tick0()}
+function tick0(){drawT();clearInterval(T.iv);T.iv=setInterval(()=>{if(!T||T.paused)return;T.left--;
+  if(T.ph==='prep'&&T.left<=3&&T.left>0)beep(520,90);
+  if(T.ph==='go'&&MR[T.i][3]&&!T.half&&T.left<=MR[T.i][2]/2){T.half=true;beep(880,150,2)}
+  if(T.left<=0)nextPh();drawT()},1000)}
+function nextPh(){if(T.ph==='prep'){T.ph='go';T.left=MR[T.i][2];T.half=false;beep(880,350);return}
+ const l=S.log[T.key]||(S.log[T.key]={ex:{},mob:{}});l.mr=Math.max(l.mr||0,T.i+1);save(' ');
+ T.i++;if(T.i>=MR.length){beep(880,200,3);T.ph='end';clearInterval(T.iv);return}
+ T.ph='prep';T.left=PREP;beep(660,200)}
+function drawT(){if(!T)return;const fmt=s=>s>=60?Math.floor(s/60)+':'+pad(s%60):String(s);
+ if(T.ph==='end'){tim.innerHTML=`<div class="ph go">Geschafft</div><div class="nm">Morgenroutine erledigt</div><div class="ds">Guten Appetit beim Frühstück.</div><div class="row"><button class="btn main" id="tclose">Schließen</button></div>`;return}
+ const m=MR[T.i],tot=T.ph==='prep'?PREP:m[2];
+ tim.innerHTML=`<div class="ph ${T.ph==='go'?'go':''}">${T.ph==='prep'?'In Position kommen · Übung '+(T.i+1)+' von '+MR.length:'Los · Übung '+(T.i+1)+' von '+MR.length}</div><div class="big">${fmt(T.left)}</div><div class="nm">${esc(m[0])}</div><div class="ds">${esc(m[1])}</div><div class="side">${m[3]?(T.ph==='go'&&T.half?'Jetzt andere Seite':'Zur Hälfte Seite wechseln (Doppel-Ton)'):''}</div><div class="bar"><i style="width:${Math.round(100*(tot-T.left)/tot)}%"></i></div><div class="row"><button class="btn" id="tpause">${T.paused?'Weiter':'Pause'}</button><button class="btn" id="tskip">Überspringen</button><button class="btn warn" id="tstop">Beenden</button></div>`}
+tim.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!T)return;
+ if(b.id==='tpause'){T.paused=!T.paused;drawT();return}
+ if(b.id==='tskip'){if(T.ph==='prep'){T.ph='go';T.left=0}nextPh();drawT();return}
+ if(b.id==='tstop'||b.id==='tclose'){clearInterval(T.iv);T=null;lock(false);tim.classList.remove('on');render()}});
 render();
 </script></body></html>
