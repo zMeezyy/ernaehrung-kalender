@@ -1,0 +1,922 @@
+{
+ "dienstag": "2026-12-08",
+ "einkauf_do": "2026-12-10",
+ "budget": 60,
+ "ziel": "ca. 2.900 bis 3.100 kcal, 130 bis 150 g Protein.",
+ "preis_quelle": "Schätzpreise für Rewe-Eigenmarken (ja!, Stand November). Rewe-Angebote nicht geprüft.",
+ "neu": [
+  "Neu geplant am Di 08.12. um 19:45: Jakob hat heute noch nichts gegessen und war nicht einkaufen. Di-Abend und Mi nur aus dem Vorrat, kein Di-Einkauf. Do-Einkauf deckt Do bis Mo.",
+  "Passierte Tomaten (vermutlich verdorben) nicht eingeplant. Nährwerte Exquisa 0,2 % geschätzt.",
+  "Fleisch mit Reis, Gemüse roh daneben mit Dip. Alles in der Pfanne. Kein Fisch. Nichts wird eingefroren."
+ ],
+ "rezepte": {
+  "Overnight Oats Banane mit Skyr": {
+   "typ": "fruehstueck",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Haferflocken",
+     70
+    ],
+    [
+     "Milch 1,5 %",
+     200
+    ],
+    [
+     "Skyr",
+     50
+    ],
+    [
+     "Banane",
+     120
+    ],
+    [
+     "Honig",
+     15
+    ]
+   ],
+   "schritte": [
+    "Am Vorabend 70 g Haferflocken, 200 ml Milch und 50 g Skyr in die Oats-Box, verrühren, Deckel drauf, Kühlschrank.",
+    "Morgens 1 Banane in Scheiben drüber, 1 EL Honig (15 g). Kreatin und Omega-3 dazu."
+   ],
+   "portionen": 1
+  },
+  "Overnight Oats Beeren mit Honig": {
+   "typ": "fruehstueck",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Haferflocken",
+     80
+    ],
+    [
+     "Milch 1,5 %",
+     250
+    ],
+    [
+     "TK-Beeren",
+     150
+    ],
+    [
+     "Honig",
+     15
+    ]
+   ],
+   "schritte": [
+    "Am Vorabend 80 g Haferflocken, 250 ml Milch, 150 g TK-Beeren (gefroren) und 1 EL Honig (15 g) in die Oats-Box.",
+    "Umrühren, Deckel drauf, über Nacht in den Kühlschrank.",
+    "Morgens umrühren und kalt essen. Kreatin und Omega-3 dazu."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Nur haltbare Zutaten, darum am Montag."
+   ]
+  },
+  "Toast mit Honig und Banane": {
+   "typ": "snack",
+   "zeit": 3,
+   "zutaten": [
+    [
+     "Vollkorntoast",
+     56
+    ],
+    [
+     "Honig",
+     15
+    ],
+    [
+     "Banane",
+     120
+    ]
+   ],
+   "schritte": [
+    "2 Scheiben Toast (gern im Sandwichmaker getoastet) dünn mit 1 EL Honig (15 g) bestreichen.",
+    "Dazu 1 Banane."
+   ],
+   "portionen": 1
+  },
+  "2 Eier aus dem Eierkocher und 1 Apfel": {
+   "typ": "snack",
+   "zeit": 15,
+   "zutaten": [
+    [
+     "Ei",
+     120
+    ],
+    [
+     "Apfel",
+     150
+    ]
+   ],
+   "schritte": [
+    "Am Vorabend 2 Eier im Eierkocher hart kochen (Wasser mit dem Messbecher für „hart“), kalt abschrecken, Kühlschrank.",
+    "Schälen, salzen, mit 1 Apfel essen."
+   ],
+   "portionen": 1
+  },
+  "Mandarinen": {
+   "typ": "snack",
+   "zeit": 2,
+   "zutaten": [
+    [
+     "Mandarine",
+     180
+    ]
+   ],
+   "schritte": [
+    "3 Mandarinen schälen und essen."
+   ],
+   "portionen": 1
+  },
+  "Skyr mit Honig und Haferflocken": {
+   "typ": "snack",
+   "zeit": 3,
+   "zutaten": [
+    [
+     "Skyr",
+     200
+    ],
+    [
+     "Haferflocken",
+     30
+    ],
+    [
+     "Honig",
+     10
+    ]
+   ],
+   "schritte": [
+    "200 g Skyr in eine Schale, 30 g Haferflocken und 1 TL Honig drüber, umrühren."
+   ],
+   "portionen": 1
+  },
+  "Isoclear-Shake": {
+   "typ": "shake",
+   "zeit": 2,
+   "zutaten": [
+    [
+     "Isoclear",
+     25
+    ],
+    [
+     "Wasser",
+     400
+    ]
+   ],
+   "schritte": [
+    "1 Messlöffel Isoclear (ca. 25 g) in 400 ml kaltes Wasser, im Shaker 20 Sek. schütteln."
+   ],
+   "portionen": 1
+  },
+  "Masse-Shake Banane-Hafer": {
+   "typ": "shake",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Milch 1,5 %",
+     300
+    ],
+    [
+     "Haferflocken",
+     40
+    ],
+    [
+     "Banane",
+     120
+    ],
+    [
+     "Erdnussbutter",
+     20
+    ],
+    [
+     "Honig",
+     10
+    ]
+   ],
+   "schritte": [
+    "300 ml Milch, 40 g Haferflocken, 1 Banane, gut 1 EL Erdnussbutter (20 g) und 1 TL Honig (10 g) in den Mixer.",
+    "45 Sek. mixen, gleich trinken (ca. 500 ml)."
+   ],
+   "portionen": 1
+  },
+  "Shake Apfel-Zimt mit Erdnussbutter": {
+   "typ": "shake",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Milch 1,5 %",
+     300
+    ],
+    [
+     "Haferflocken",
+     40
+    ],
+    [
+     "Apfel",
+     150
+    ],
+    [
+     "Erdnussbutter",
+     20
+    ],
+    [
+     "Honig",
+     10
+    ]
+   ],
+   "schritte": [
+    "Apfel entkernen, in grobe Stücke (Schale bleibt dran).",
+    "300 ml Milch, 40 g Haferflocken, Apfel, gut 1 EL Erdnussbutter (20 g), 1 TL Honig und 1 Prise Zimt in den Mixer, 45 Sek. mixen."
+   ],
+   "portionen": 1
+  },
+  "Mini-Shake vor der Abfahrt": {
+   "typ": "shake",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Milch 1,5 %",
+     250
+    ],
+    [
+     "Haferflocken",
+     40
+    ],
+    [
+     "Banane",
+     120
+    ],
+    [
+     "Erdnussbutter",
+     15
+    ]
+   ],
+   "schritte": [
+    "Um ca. 11:50: 250 ml Milch, 40 g Haferflocken, 1 Banane, 1 EL Erdnussbutter (15 g) in den Mixer, 45 Sek. mixen.",
+    "Vor dem Losgehen trinken."
+   ],
+   "portionen": 1
+  },
+  "Reis mit Rührei, dazu Karotten-Sticks mit Skyr-Kräuter-Dip": {
+   "typ": "haupt",
+   "zeit": 25,
+   "zutaten": [
+    [
+     "Reis",
+     90
+    ],
+    [
+     "Ei",
+     120
+    ],
+    [
+     "Rapsöl",
+     5
+    ],
+    [
+     "Karotten",
+     150
+    ],
+    [
+     "Skyr",
+     50
+    ],
+    [
+     "Gewürze",
+     2
+    ]
+   ],
+   "schritte": [
+    "Reis abspülen, mit ca. 1,5-mal so viel Wasser in den Reiskocher (90 g Reis + ca. 135 ml Wasser), einschalten.",
+    "Skyr-Kräuter-Dip: 50 g Skyr, ½ TL getrocknete Kräuter (z. B. Schnittlauch oder Kräuter der Provence), 1 Prise Knoblauch granuliert, Salz und Pfeffer in einer kleinen Schale glatt rühren.",
+    "Karotten schälen und in fingerdicke Sticks schneiden, neben den Dip legen.",
+    "Pfanne mittlere Stufe, 1 TL Öl. 2 Eier verquirlen, salzen, in die Pfanne, unter Rühren 2 Min. stocken lassen.",
+    "Reis dazu, umrühren, 1 Min. mitbraten. Pfeffern, nach Geschmack 1 Spritzer Sojasauce.",
+    "Rührei-Reis auf den Teller, Karotten-Sticks mit Dip daneben essen (nicht untermischen)."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Eine Portion. Ohne Gouda, damit der Käse aus dem Vorrat für die Zug-Sandwiches reicht."
+   ],
+   "roh": [
+    "Karotten",
+    "Skyr"
+   ]
+  },
+  "Overnight Oats Honig-Zimt mit Skyr": {
+   "typ": "fruehstueck",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Haferflocken",
+     80
+    ],
+    [
+     "Milch 1,5 %",
+     250
+    ],
+    [
+     "Skyr",
+     50
+    ],
+    [
+     "Honig",
+     15
+    ]
+   ],
+   "schritte": [
+    "Am Vorabend 80 g Haferflocken, 250 ml Milch, 50 g Skyr (der Rest aus dem Becher), 1 EL Honig (15 g) und ½ TL Zimt in die Oats-Box.",
+    "Gut umrühren, Deckel drauf, über Nacht in den Kühlschrank.",
+    "Morgens umrühren und kalt essen. Kreatin und Omega-3 dazu."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Alles aus deinem Vorrat."
+   ]
+  },
+  "Overnight Oats Honig-Zimt": {
+   "typ": "fruehstueck",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Haferflocken",
+     80
+    ],
+    [
+     "Milch 1,5 %",
+     250
+    ],
+    [
+     "Honig",
+     20
+    ]
+   ],
+   "schritte": [
+    "Am Vorabend 80 g Haferflocken, 250 ml Milch, 1 gehäuften EL Honig (20 g) und ½ TL Zimt in die Oats-Box.",
+    "Gut umrühren, Deckel drauf, über Nacht in den Kühlschrank.",
+    "Morgens umrühren und kalt essen. Kreatin und Omega-3 dazu."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Nur haltbare Zutaten."
+   ]
+  },
+  "Toast mit körnigem Frischkäse und Leberwurst": {
+   "typ": "snack",
+   "zeit": 3,
+   "zutaten": [
+    [
+     "Vollkorntoast",
+     56
+    ],
+    [
+     "Körniger Frischkäse",
+     65
+    ],
+    [
+     "Leberwurst",
+     40
+    ]
+   ],
+   "schritte": [
+    "2 Scheiben Toast (gern getoastet), eine mit Leberwurst (40 g), eine mit körnigem Frischkäse (65 g, ein Drittel vom Becher) bestreichen. Pfeffern."
+   ],
+   "portionen": 1
+  },
+  "Toast mit körnigem Frischkäse und Leberwurst, dazu 1 Apfel": {
+   "typ": "snack",
+   "zeit": 3,
+   "zutaten": [
+    [
+     "Vollkorntoast",
+     56
+    ],
+    [
+     "Körniger Frischkäse",
+     65
+    ],
+    [
+     "Leberwurst",
+     40
+    ],
+    [
+     "Apfel",
+     150
+    ]
+   ],
+   "schritte": [
+    "2 Scheiben Toast (gern getoastet), eine mit Leberwurst (40 g), eine mit körnigem Frischkäse (65 g, ein Drittel vom Becher) bestreichen. Pfeffern.",
+    "Dazu der große Apfel."
+   ],
+   "portionen": 1
+  },
+  "Shake Hafer-Erdnussbutter": {
+   "typ": "shake",
+   "zeit": 5,
+   "zutaten": [
+    [
+     "Milch 1,5 %",
+     300
+    ],
+    [
+     "Haferflocken",
+     50
+    ],
+    [
+     "Erdnussbutter",
+     25
+    ],
+    [
+     "Honig",
+     15
+    ]
+   ],
+   "schritte": [
+    "300 ml Milch, 50 g Haferflocken, gut 1 EL Erdnussbutter (25 g), 1 EL Honig (15 g) und 1 Prise Zimt in den Mixer.",
+    "45 Sek. mixen, gleich trinken."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Ohne Obst, alles aus dem Vorrat."
+   ]
+  },
+  "Bratkartoffeln mit 2 Spiegeleiern, dazu Gurke mit Skyr-Kräuter-Dip": {
+   "typ": "haupt",
+   "zeit": 35,
+   "zutaten": [
+    [
+     "Kartoffeln",
+     400
+    ],
+    [
+     "Ei",
+     120
+    ],
+    [
+     "Rapsöl",
+     15
+    ],
+    [
+     "Gurke",
+     200
+    ],
+    [
+     "Skyr",
+     50
+    ],
+    [
+     "Gewürze",
+     3
+    ]
+   ],
+   "schritte": [
+    "Kartoffeln waschen (Schale bleibt dran), in ca. 1,5 cm Würfel schneiden.",
+    "28-cm-Pfanne mittlere bis hohe Stufe, 2 TL Öl. Kartoffeln hinein, salzen. Deckel drauf, mittlere Stufe 10 Min., einmal wenden.",
+    "Deckel ab, noch 8 bis 10 Min. braten und alle 2 Min. wenden, bis sie goldbraun sind und eine Gabel leicht reingeht. Pfeffer und ½ TL Paprika edelsüß drüber. Auf den Teller.",
+    "1 TL Öl in die gleiche Pfanne, mittlere Stufe. Die letzten 2 Eier hineinschlagen, 3 bis 4 Min. braten, bis das Eiweiß fest ist. Salzen, auf die Kartoffeln legen.",
+    "Skyr-Kräuter-Dip: 50 g Skyr, ½ TL getrocknete Kräuter (z. B. Schnittlauch oder Kräuter der Provence), 1 Prise Knoblauch granuliert, Salz und Pfeffer in einer kleinen Schale glatt rühren. Das ist der letzte Skyr.",
+    "Halbe Gurke (200 g) waschen, in Sticks schneiden, daneben essen. Die andere Hälfte mit Folie an der Schnittfläche in den Kühlschrank (für heute Abend)."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Alles aus deinem Vorrat."
+   ],
+   "roh": [
+    "Gurke",
+    "Skyr"
+   ]
+  },
+  "Zwiebel-Soja-Reis, dazu Paprika- und Gurken-Sticks mit Kräuter-Dip und 1 Glas Milch": {
+   "typ": "haupt",
+   "zeit": 25,
+   "zutaten": [
+    [
+     "Reis",
+     110
+    ],
+    [
+     "Zwiebel",
+     80
+    ],
+    [
+     "Butter",
+     10
+    ],
+    [
+     "Sojasauce",
+     15
+    ],
+    [
+     "Paprika",
+     150
+    ],
+    [
+     "Gurke",
+     200
+    ],
+    [
+     "Kräuterfrischkäse 0,2 %",
+     100
+    ],
+    [
+     "Milch 1,5 %",
+     300
+    ],
+    [
+     "Gewürze",
+     2
+    ]
+   ],
+   "schritte": [
+    "Reis abspülen, mit ca. 1,5-mal so viel Wasser in den Reiskocher (110 g Reis + ca. 165 ml Wasser), einschalten.",
+    "1 Zwiebel in feine Streifen schneiden.",
+    "Pfanne mittlere Stufe, 10 g Butter. Zwiebel 5 bis 6 Min. braten, bis sie goldbraun ist.",
+    "Reis dazu, 1 EL Sojasauce (15 g), umrühren, 2 Min. mitbraten. Pfeffern.",
+    "Kräuter-Dip: 100 g Kräuterfrischkäse (Exquisa 0,2 %), 1 bis 2 EL Wasser, 1 Prise Knoblauch granuliert und Pfeffer in einer kleinen Schale glatt rühren.",
+    "Paprika entkernen, in Streifen; die halbe Gurke in Sticks. Neben den Dip legen.",
+    "Reis auf den Teller, Gemüse mit Dip daneben, dazu 1 Glas Milch (300 ml)."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Die Hälfte vom Kräuterfrischkäse. Die andere Hälfte ist der Dip für die Pute am Donnerstag."
+   ],
+   "roh": [
+    "Paprika",
+    "Gurke"
+   ]
+  },
+  "Kräuter-Pute aus der Pfanne mit Reis, dazu Gurke mit Kräuter-Dip": {
+   "typ": "haupt",
+   "zeit": 30,
+   "zutaten": [
+    [
+     "Putenbrust",
+     400
+    ],
+    [
+     "Reis",
+     200
+    ],
+    [
+     "Rapsöl",
+     10
+    ],
+    [
+     "Honig",
+     10
+    ],
+    [
+     "Gurke",
+     400
+    ],
+    [
+     "Kräuterfrischkäse 0,2 %",
+     100
+    ],
+    [
+     "Gewürze",
+     4
+    ]
+   ],
+   "schritte": [
+    "Reis abspülen, mit ca. 1,5-mal so viel Wasser in den Reiskocher (200 g Reis + ca. 300 ml Wasser), einschalten.",
+    "Die ganze Pute (400-g-Packung, heute gekauft) trocken tupfen, in ca. 2 cm Würfel. Mit Salz, Pfeffer, 1 TL Paprika edelsüß und 1 TL getrockneten Kräutern mischen.",
+    "28-cm-Pfanne hohe Stufe, 2 TL Öl heiß werden lassen. Pute in einer Lage hineinlegen und 2 bis 3 Min. nicht bewegen, bis sie unten goldbraun ist. Dann wenden und noch 4 bis 5 Min. rundum braten.",
+    "Hitze auf mittel, 1 TL Honig (10 g) drüber, 1 Min. schwenken, bis die Würfel glänzen. So prüfst du, ob sie durch ist: größtes Stück aufschneiden, innen weiß und kein rosa Saft.",
+    "Kräuter-Dip: 100 g Kräuterfrischkäse (Exquisa 0,2 %), 1 bis 2 EL Wasser, 1 Prise Knoblauch granuliert und Pfeffer in einer kleinen Schale glatt rühren. Die Hälfte in eine kleine Dose mit Deckel (für die 2. Portion), Kühlschrank.",
+    "Gurke waschen, halbieren. Eine Hälfte in Sticks schneiden, die andere mit Folie an der Schnittfläche in den Kühlschrank.",
+    "Die Hälfte von Pute und Reis essen, Gurke mit Dip daneben. Den Rest in die Meal-Prep-Box, 20 Min. offen abkühlen, Deckel drauf, Kühlschrank. Das ist dein Zug-Essen am Freitag."
+   ],
+   "portionen": 2,
+   "aufwaermen": [
+    "Für den Zug kalt essen: Box, Dip-Dose und die halbe Gurke (Fr früh in Sticks schneiden, in eine Dose) erst kurz vor dem Losgehen aus dem Kühlschrank nehmen und bis ca. 14:00 essen. Zuhause: Pute und Reis in die Pfanne, 1 EL Wasser, Deckel drauf, mittlere Stufe 4 bis 5 Min."
+   ],
+   "hinweise": [
+    "Die ganze Packung wird verbraucht, nichts wird eingefroren. Passt die Pute nicht in einer Lage in die Pfanne, in zwei Runden braten.",
+    "Gurke und Kräuterfrischkäse aus deinem Vorrat."
+   ],
+   "roh": [
+    "Gurke"
+   ]
+  },
+  "Bratkartoffeln mit Spiegeleiern, dazu Karotten-Sticks mit Skyr-Kräuter-Dip": {
+   "typ": "haupt",
+   "zeit": 35,
+   "zutaten": [
+    [
+     "Kartoffeln",
+     400
+    ],
+    [
+     "Ei",
+     180
+    ],
+    [
+     "Rapsöl",
+     15
+    ],
+    [
+     "Karotten",
+     150
+    ],
+    [
+     "Skyr",
+     50
+    ],
+    [
+     "Gewürze",
+     3
+    ]
+   ],
+   "schritte": [
+    "Kartoffeln waschen (Schale bleibt dran), in ca. 1,5 cm Würfel schneiden.",
+    "28-cm-Pfanne mittlere bis hohe Stufe, 2 TL Öl. Kartoffeln hinein, salzen. Deckel drauf, mittlere Stufe 10 Min., einmal wenden.",
+    "Deckel ab, noch 8 bis 10 Min. braten und alle 2 Min. wenden, bis sie goldbraun sind und eine Gabel leicht reingeht. Pfeffer und ½ TL Paprika edelsüß drüber. Auf den Teller.",
+    "1 TL Öl in die gleiche Pfanne, mittlere Stufe. 3 Eier hineinschlagen, 3 bis 4 Min. braten, bis das Eiweiß fest ist. Salzen, auf die Kartoffeln legen.",
+    "Skyr-Kräuter-Dip: 50 g Skyr, ½ TL getrocknete Kräuter (z. B. Schnittlauch oder Kräuter der Provence), 1 Prise Knoblauch granuliert, Salz und Pfeffer in einer kleinen Schale glatt rühren.",
+    "Karotten schälen, in Sticks schneiden, daneben essen."
+   ],
+   "portionen": 1,
+   "hinweise": [
+    "Kartoffeln aus deinem Vorrat. Ohne Fleisch, weil frisches Fleisch vom Donnerstag nicht bis Montag hält."
+   ],
+   "roh": [
+    "Karotten",
+    "Skyr"
+   ]
+  }
+ },
+ "vorrat_da": {
+  "Skyr": 150,
+  "Milch 1,5 %": 2200,
+  "Butter": 200,
+  "Ei": 240,
+  "Gurke": 800,
+  "Paprika": 150,
+  "Karotten": 950,
+  "Apfel": 300,
+  "Haferflocken": 600,
+  "Vollkorntoast": 500,
+  "Erdnussbutter": 200,
+  "Kartoffeln": 1000,
+  "Zwiebel": 400,
+  "Körniger Frischkäse": 200,
+  "Kräuterfrischkäse 0,2 %": 200,
+  "Leberwurst": 125,
+  "TK-Beeren": 150
+ },
+ "tage": [
+  {
+   "iso": "2026-12-08",
+   "zusatz": "nur Vorrat, ab 19:45",
+   "voll": false,
+   "wiegen": true,
+   "mahl": [
+    {
+     "u": "20:00",
+     "l": "Frühstück",
+     "t": "Overnight Oats Beeren mit Honig",
+     "kurz": "deine Oats von gestern",
+     "n": "Mo angesetzt, steht im Kühlschrank",
+     "rest": true
+    },
+    {
+     "u": "20:00",
+     "l": "Isoclear",
+     "t": "Isoclear-Shake",
+     "kurz": "Isoclear"
+    },
+    {
+     "u": "21:00",
+     "l": "Abendessen",
+     "t": "Reis mit Rührei, dazu Karotten-Sticks mit Skyr-Kräuter-Dip",
+     "kurz": "Rührei-Reis + Karotten-Dip"
+    },
+    {
+     "u": "22:30",
+     "l": "Shake",
+     "t": "Shake Apfel-Zimt mit Erdnussbutter",
+     "kurz": "Shake Apfel",
+     "n": "kleiner Apfel"
+    },
+    {
+     "u": "23:30",
+     "l": "Snack",
+     "t": "Toast mit körnigem Frischkäse und Leberwurst",
+     "kurz": "Toast Leberwurst + Frischkäse"
+    }
+   ],
+   "vor": [
+    "Oats Honig-Zimt mit Skyr für Mi ansetzen"
+   ]
+  },
+  {
+   "iso": "2026-12-09",
+   "zusatz": "nur Vorrat",
+   "voll": true,
+   "wiegen": true,
+   "mahl": [
+    {
+     "u": "11:00",
+     "l": "Frühstück",
+     "t": "Overnight Oats Honig-Zimt mit Skyr",
+     "kurz": "Oats Honig-Zimt"
+    },
+    {
+     "u": "13:30",
+     "l": "Snack",
+     "t": "Toast mit körnigem Frischkäse und Leberwurst, dazu 1 Apfel",
+     "kurz": "Toast Leberwurst + Apfel"
+    },
+    {
+     "u": "16:00",
+     "l": "Mittag",
+     "t": "Bratkartoffeln mit 2 Spiegeleiern, dazu Gurke mit Skyr-Kräuter-Dip",
+     "kurz": "Bratkartoffeln + Spiegeleier"
+    },
+    {
+     "u": "18:00",
+     "l": "Isoclear",
+     "t": "Isoclear-Shake",
+     "kurz": "Isoclear"
+    },
+    {
+     "u": "19:30",
+     "l": "Shake",
+     "t": "Shake Hafer-Erdnussbutter",
+     "kurz": "Shake Hafer-Erdnuss"
+    },
+    {
+     "u": "21:30",
+     "l": "Abendessen",
+     "t": "Zwiebel-Soja-Reis, dazu Paprika- und Gurken-Sticks mit Kräuter-Dip und 1 Glas Milch",
+     "kurz": "Zwiebel-Reis + Gemüse-Dip + Milch"
+    }
+   ],
+   "vor": [
+    "Oats Honig-Zimt für Do ansetzen"
+   ]
+  },
+  {
+   "iso": "2026-12-10",
+   "zusatz": "Einkauf Do (vor dem Mittag)",
+   "voll": true,
+   "wiegen": true,
+   "mahl": [
+    {
+     "u": "11:00",
+     "l": "Frühstück",
+     "t": "Overnight Oats Honig-Zimt",
+     "kurz": "Oats Honig-Zimt"
+    },
+    {
+     "u": "13:00",
+     "l": "Snack",
+     "t": "Toast mit Honig und Banane",
+     "kurz": "Honigtoast + Banane"
+    },
+    {
+     "u": "14:30",
+     "l": "Mittag",
+     "t": "Kräuter-Pute aus der Pfanne mit Reis, dazu Gurke mit Kräuter-Dip",
+     "kurz": "Kräuter-Pute ×2",
+     "n": "doppelt, 2. Portion = Zug Fr"
+    },
+    {
+     "u": "17:00",
+     "l": "Snack",
+     "t": "Toast mit körnigem Frischkäse und Leberwurst",
+     "kurz": "Toast Leberwurst + Frischkäse"
+    },
+    {
+     "u": "18:30",
+     "l": "Shake",
+     "t": "Masse-Shake Banane-Hafer",
+     "kurz": "Shake Banane"
+    },
+    {
+     "u": "21:30",
+     "l": "Abendessen",
+     "t": "Reis mit Rührei, dazu Karotten-Sticks mit Skyr-Kräuter-Dip",
+     "kurz": "Rührei-Reis + Karotten-Dip"
+    }
+   ],
+   "vor": [
+    "Oats Banane mit Skyr für Fr ansetzen",
+    "2 Eier im Eierkocher für Fr"
+   ]
+  },
+  {
+   "iso": "2026-12-11",
+   "zusatz": "spätestens 12:15 los",
+   "voll": false,
+   "wiegen": true,
+   "mahl": [
+    {
+     "u": "07:30",
+     "l": "Frühstück",
+     "t": "Overnight Oats Banane mit Skyr",
+     "kurz": "Oats Banane"
+    },
+    {
+     "u": "10:00",
+     "l": "Snack",
+     "t": "2 Eier aus dem Eierkocher und 1 Apfel",
+     "kurz": "2 Eier + Apfel"
+    },
+    {
+     "u": "11:50",
+     "l": "Shake",
+     "t": "Mini-Shake vor der Abfahrt",
+     "kurz": "Mini-Shake"
+    },
+    {
+     "u": "13:30",
+     "l": "Zug",
+     "t": "Kräuter-Pute aus der Pfanne mit Reis, dazu Gurke mit Kräuter-Dip",
+     "kurz": "Kräuter-Pute kalt",
+     "n": "Rest vom Do, kalt im Zug; Gurke und Dip in Dosen",
+     "rest": true
+    },
+    {
+     "u": "16:00",
+     "l": "Zug",
+     "t": "Mandarinen",
+     "kurz": "Mandarinen",
+     "n": "einpacken"
+    }
+   ]
+  },
+  {
+   "iso": "2026-12-13",
+   "zusatz": "Rückkehr",
+   "voll": false,
+   "wiegen": false,
+   "mahl": [
+    {
+     "u": "21:00",
+     "l": "Snack",
+     "t": "Skyr mit Honig und Haferflocken",
+     "kurz": "Skyr Hafer"
+    }
+   ],
+   "vor": [
+    "Oats Honig-Zimt für Mo ansetzen"
+   ]
+  },
+  {
+   "iso": "2026-12-14",
+   "zusatz": "aus Haltbarem",
+   "voll": true,
+   "wiegen": true,
+   "mahl": [
+    {
+     "u": "11:00",
+     "l": "Frühstück",
+     "t": "Overnight Oats Honig-Zimt",
+     "kurz": "Oats Honig-Zimt",
+     "n": "So-Abend angesetzt"
+    },
+    {
+     "u": "13:00",
+     "l": "Snack",
+     "t": "Toast mit Honig und Banane",
+     "kurz": "Honigtoast + Banane"
+    },
+    {
+     "u": "14:30",
+     "l": "Mittag",
+     "t": "Reis mit Rührei, dazu Karotten-Sticks mit Skyr-Kräuter-Dip",
+     "kurz": "Rührei-Reis + Karotten-Dip"
+    },
+    {
+     "u": "17:00",
+     "l": "Snack",
+     "t": "Mandarinen",
+     "kurz": "Mandarinen"
+    },
+    {
+     "u": "18:30",
+     "l": "Shake",
+     "t": "Masse-Shake Banane-Hafer",
+     "kurz": "Shake Banane"
+    },
+    {
+     "u": "19:30",
+     "l": "Isoclear",
+     "t": "Isoclear-Shake",
+     "kurz": "Isoclear"
+    },
+    {
+     "u": "21:30",
+     "l": "Abendessen",
+     "t": "Bratkartoffeln mit Spiegeleiern, dazu Karotten-Sticks mit Skyr-Kräuter-Dip",
+     "kurz": "Bratkartoffeln + Spiegeleier"
+    }
+   ],
+   "vor": [
+    "Oats für Di ansetzen (steht im nächsten Plan)"
+   ]
+  }
+ ]
+}
