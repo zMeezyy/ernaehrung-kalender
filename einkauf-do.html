@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Einkauf"><title>Einkauf Montag</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Einkauf"><title>Einkauf Dienstag</title>
 <style id="pagestyle">
 *{box-sizing:border-box}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: eine schmale Spalte wie ein Einkaufszettel, Abteilungen in Laufreihenfolge */
@@ -28,8 +28,8 @@ button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:8px;border:1p
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .save{font-size:.82rem;color:var(--muted)}
 </style></head><body>
-<div class="wrap" id="app"><h1>Einkauf Montag</h1><p class="sub">Wird geladen…</p></div>
-<script type="application/json" id="state">{"woche": "21.12.2026", "items": [{"name": "Äpfel (z. B. Elstar oder Braeburn)", "roh": "Apfel", "menge": "1 Stück (ca. 150 g)", "preis": 0.35, "abt": "Obst & Gemüse", "hinweis": "für Mo Snack", "kuehl": false, "ok": false, "id": "2026-12-15-do-0"}, {"name": "H-Milch 1,5 % (ja!)", "roh": "Milch 1,5 %", "menge": "1 × 1-l-Packung", "preis": 1.09, "abt": "Milch, Käse, Eier", "hinweis": "für Mo Frühstück + Mo Snack", "kuehl": false, "ok": false, "id": "2026-12-15-do-1"}, {"name": "❄️ Naturjoghurt 1,5 % (ja!)", "roh": "Joghurt 1,5 %", "menge": "1 × 500-g-Becher", "preis": 0.69, "abt": "Milch, Käse, Eier", "hinweis": "für Mo Snack", "kuehl": true, "ok": false, "id": "2026-12-15-do-2"}, {"name": "❄️ Skyr natur (ja!)", "roh": "Skyr", "menge": "1 × 500-g-Becher", "preis": 1.49, "abt": "Milch, Käse, Eier", "hinweis": "für Mo Frühstück + Mo Mittag", "kuehl": true, "ok": false, "id": "2026-12-15-do-3"}, {"name": "❄️ Putenschnitzel", "roh": "Putenbrust", "menge": "1 × 500-g-Packung (kleiner gibt es bei Rewe Grünwalder Str. nicht)", "preis": 4.99, "abt": "Fleisch & Fisch", "hinweis": "für Mo Mittag", "kuehl": true, "ok": false, "id": "2026-12-15-do-4"}], "extra": "Gewürze, Honig, Rapsöl, Reis, Sojasauce. ❄️ = Kühlschrank: 3 von 5 Artikeln. Woche gesamt ca, 32,19 € (Budget ca, 40 bis 60 €)"}</script>
+<div class="wrap" id="app"><h1>Einkauf Dienstag</h1><p class="sub">Wird geladen…</p></div>
+<script type="application/json" id="state">{"woche": "29.12.2026", "items": [], "extra": "Gewürze, Honig, Rapsöl, Reis. ❄️ = Kühlschrank: 0 von 0 Artikeln. Woche gesamt ca, 19,36 € (Budget ca, 40 bis 60 €)"}</script>
 <script id="appjs">
 (function(){
 const stEl=document.getElementById('state');let S=JSON.parse(stEl.textContent);
@@ -39,7 +39,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function render(){
  const done=S.items.filter(i=>i.ok).length,tot=S.items.reduce((a,i)=>a+i.preis,0),inC=S.items.filter(i=>i.ok).reduce((a,i)=>a+i.preis,0);
  const groups=[];S.items.forEach(i=>{let g=groups.find(g=>g.n===i.abt);if(!g)groups.push(g={n:i.abt,a:[]});g.a.push(i)});
- app.innerHTML=`<header><h1>Einkauf Montag</h1><p class="sub">Rewe · Montag ${esc(S.woche)} · Preise geschätzt bzw. aus dem Rewe-Prospekt</p></header>
+ app.innerHTML=`<header><h1>Einkauf Dienstag</h1><p class="sub">Rewe · Dienstag ${esc(S.woche)} · Preise geschätzt bzw. aus dem Rewe-Prospekt</p></header>
  <div class="bar"><div class="prog"><i style="width:${S.items.length?done/S.items.length*100:0}%"></i></div>
  <div class="stat"><span>${done} von ${S.items.length} im Wagen</span><span>${eur(inC)} von ca. ${eur(tot)}</span></div></div>
  ${groups.map(g=>`<section><h2>${esc(g.n)}</h2><ul>${g.a.map(i=>`<li class="${i.ok?'ok':''}"><label for="${i.id}"><input type="checkbox" id="${i.id}" ${i.ok?'checked':''}><span class="t"><span class="n">${esc(i.name)}</span><br><span class="m">${esc(i.menge)}${i.hinweis?' · '+esc(i.hinweis):''}</span></span><span class="p">${eur(i.preis)}</span></label></li>`).join('')}</ul></section>`).join('')}
