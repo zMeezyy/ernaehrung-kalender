@@ -2311,7 +2311,7 @@ CATEGORIES:Ernährung
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-1@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T071500
 DTEND;TZID=Europe/Berlin:20261222T072000
 SUMMARY:⚖️ Wiegen (vor dem Frühstück)
@@ -2325,38 +2325,38 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-2@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T083000
 DTEND;TZID=Europe/Berlin:20261222T090000
-SUMMARY:🥣 Frühstück: Rührei + 2 Frischkäse-Toast + Banane + Milch ·
-  702 kcal · 44 g P
-DESCRIPTION:Rührei (3 Eier) mit 2 Toast und Kräuterfrischkäse\, dazu 1 B
- anane und 1 Glas Milch
+SUMMARY:🥣 Frühstück: Oats Honig-Zimt + Skyr · 509 kcal · 25 g P
+DESCRIPTION:Overnight Oats Honig-Zimt mit Skyr
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🥣 Frühstück: Rührei + 2 Frischkäse-Toast + Banane + Milc
- h · 702 kcal · 44 g P
+DESCRIPTION:🥣 Frühstück: Oats Honig-Zimt + Skyr · 509 kcal · 25 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-3@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T110000
 DTEND;TZID=Europe/Berlin:20261222T111500
-SUMMARY:🍎 Snack: 2 Honigtoast + Banane + Milch · 439 kcal · 17 g P
-DESCRIPTION:Toast mit Honig und Banane\, dazu 1 Glas Milch
+SUMMARY:🍎 Snack: 3 Frischkäse-Toast + Banane + Milch · 499 kcal · 25 
+ g P
+DESCRIPTION:3 Toast mit Kräuterfrischkäse und 1 Banane\, dazu 1 Glas Milc
+ h
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍎 Snack: 2 Honigtoast + Banane + Milch · 439 kcal · 17 g P
+DESCRIPTION:🍎 Snack: 3 Frischkäse-Toast + Banane + Milch · 499 kcal ·
+  25 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-4@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T133000
 DTEND;TZID=Europe/Berlin:20261222T140000
 SUMMARY:🍽 Mittag: Paprika-Hähnchen ×3 + Karotten-Dip · 729 kcal · 62
@@ -2373,23 +2373,24 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-5@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T163000
 DTEND;TZID=Europe/Berlin:20261222T164500
-SUMMARY:🍎 Snack: 2 Leberwurst-Toast + Apfel + Milch · 482 kcal · 21 g 
- P
-DESCRIPTION:2 Toast mit Leberwurst und 1 Apfel\, dazu 1 Glas Milch
+SUMMARY:🍎 Snack: 3 Honigtoast + Apfel + Karotten-Dip · 424 kcal · 15 g
+  P
+DESCRIPTION:3 Toast mit Honig und 1 Apfel\, dazu Karotten-Sticks mit Skyr-D
+ ip
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍎 Snack: 2 Leberwurst-Toast + Apfel + Milch · 482 kcal · 2
- 1 g P
+DESCRIPTION:🍎 Snack: 3 Honigtoast + Apfel + Karotten-Dip · 424 kcal · 
+ 15 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-6@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T200000
 DTEND;TZID=Europe/Berlin:20261222T203000
 SUMMARY:🍳 Abendessen: Paprika-Hähnchen + Karotten-Dip · 729 kcal · 62
@@ -2406,25 +2407,25 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-7@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T223000
 DTEND;TZID=Europe/Berlin:20261222T224500
-SUMMARY:🍎 Snack: Joghurt + Banane · 184 kcal · 7 g P
-DESCRIPTION:Naturjoghurt mit Banane und Zimt
+SUMMARY:🍎 Snack: Banane + Milch · 253 kcal · 12 g P
+DESCRIPTION:1 Banane und 1 Glas Milch
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍎 Snack: Joghurt + Banane · 184 kcal · 7 g P
+DESCRIPTION:🍎 Snack: Banane + Milch · 253 kcal · 12 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-8@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261222T211500
 DTEND;TZID=Europe/Berlin:20261222T213000
 SUMMARY:📝 Für morgen vorbereiten
-DESCRIPTION:Oats Banane für Mi ansetzen
+DESCRIPTION:Oats Apfel-Zimt für Mi ansetzen
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -2434,35 +2435,37 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-9@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261223T083000
 DTEND;TZID=Europe/Berlin:20261223T090000
-SUMMARY:🥣 Frühstück: Oats Banane + Skyr · 589 kcal · 26 g P
-DESCRIPTION:Overnight Oats Banane mit Skyr und Zimt
+SUMMARY:🥣 Frühstück: Oats Apfel-Zimt + Skyr · 559 kcal · 25 g P
+DESCRIPTION:Overnight Oats Apfel-Zimt mit Skyr
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🥣 Frühstück: Oats Banane + Skyr · 589 kcal · 26 g P
+DESCRIPTION:🥣 Frühstück: Oats Apfel-Zimt + Skyr · 559 kcal · 25 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-10@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261223T110000
 DTEND;TZID=Europe/Berlin:20261223T111500
-SUMMARY:🍎 Snack: 2 Honigtoast + Banane + Milch · 439 kcal · 17 g P
-DESCRIPTION:Toast mit Honig und Banane\, dazu 1 Glas Milch
+SUMMARY:🍎 Snack: 3 Frischkäse-Toast + Apfel + Milch · 468 kcal · 24 g
+  P
+DESCRIPTION:3 Toast mit Kräuterfrischkäse und 1 Apfel\, dazu 1 Glas Milch
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍎 Snack: 2 Honigtoast + Banane + Milch · 439 kcal · 17 g P
+DESCRIPTION:🍎 Snack: 3 Frischkäse-Toast + Apfel + Milch · 468 kcal · 
+ 24 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-11@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261223T133000
 DTEND;TZID=Europe/Berlin:20261223T140000
 SUMMARY:🍽 Mittag: Paprika-Hähnchen + Karotten-Dip · 729 kcal · 62 g P
@@ -2478,39 +2481,41 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-12@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261223T153000
 DTEND;TZID=Europe/Berlin:20261223T154500
-SUMMARY:🍎 Snack: 2 Leberwurst-Toast + Apfel + Milch · 482 kcal · 21 g 
- P
-DESCRIPTION:2 Toast mit Leberwurst und 1 Apfel\, dazu 1 Glas Milch
+SUMMARY:🍎 Snack: 3 Frischkäse-Toast + Karotten-Dip + Milch · 410 kcal 
+ · 27 g P
+DESCRIPTION:3 Toast mit Kräuterfrischkäse\, dazu Karotten-Sticks mit Skyr
+ -Dip und 1 kleines Glas Milch
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍎 Snack: 2 Leberwurst-Toast + Apfel + Milch · 482 kcal · 2
- 1 g P
+DESCRIPTION:🍎 Snack: 3 Frischkäse-Toast + Karotten-Dip + Milch · 410 k
+ cal · 27 g P
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-13@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;TZID=Europe/Berlin:20261223T181000
 DTEND;TZID=Europe/Berlin:20261223T190000
-SUMMARY:🍳 Abendessen: Zug-Box Sandwiches + Eier · 1045 kcal · 53 g P
-DESCRIPTION:Zug-Box: 3 Salami-Sandwiches aus dem Sandwichmaker\, 2 hartgeko
- chte Eier und 1 Apfel
+SUMMARY:🍳 Abendessen: Zug-Box Sandwiches + Eier + Sticks · 1218 kcal ·
+  67 g P
+DESCRIPTION:Zug-Box: 3 Salami-Sandwiches aus dem Sandwichmaker\, 3 hartgeko
+ chte Eier\, Karotten-Sticks mit Skyr-Dip und 1 Apfel
 CATEGORIES:Ernährung
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍳 Abendessen: Zug-Box Sandwiches + Eier · 1045 kcal · 53 g
-  P
+DESCRIPTION:🍳 Abendessen: Zug-Box Sandwiches + Eier + Sticks · 1218 kca
+ l · 67 g P
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ernaehrung-2026-12-22-14@jakob-plan
-DTSTAMP:20261221T131806Z
+DTSTAMP:20261221T132350Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:🛒 Einkauf Rewe (Dienstag)
